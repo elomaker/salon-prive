@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le test · Cendres de Lune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8F2;
+    --forest:#3C9972;
+    --forest-deep:#2F7A5B;
+    --soft:#B7DDCD;
+    --soft-tint:#EAF4EF;
+    --ink:#2C2C2A;
+    --rose:#C4717A;
+    --surface:#FFFDFB;
+    --line:#E6DED4;
+    --muted:#7C766E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"DM Sans",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    background-image:
+      radial-gradient(38vmax 38vmax at 88% -8%, rgba(183,221,205,.45), transparent 60%),
+      radial-gradient(30vmax 30vmax at -6% 105%, rgba(196,113,122,.16), transparent 60%),
+      radial-gradient(22vmax 22vmax at 12% 10%, rgba(183,221,205,.30), transparent 60%);
+    background-attachment:fixed;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px 18px;
+    line-height:1.6;
+  }
+  .card{
+    width:100%;
+    max-width:600px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:clamp(26px,5vw,46px);
+    box-shadow:0 22px 60px -28px rgba(44,44,42,.28);
+  }
+  .eyebrow{
+    font-size:.74rem;
+    font-weight:500;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--forest);
+    margin-bottom:18px;
+  }
+  h1{
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(2.2rem,7vw,3.1rem);
+    line-height:1.06;
+    letter-spacing:-.01em;
+    margin-bottom:18px;
+  }
+  .lead{color:#46443f;font-size:1.04rem;max-width:46ch}
+  .byline{
+    margin-top:22px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+    font-size:.86rem;
+    color:var(--muted);
+  }
+  .byline em{font-family:"Cormorant Garamond",serif;font-size:1.02rem;color:#46443f}
+  .step{display:none}
+  .step.active{display:block}
+  @media (prefers-reduced-motion:no-preference){
+    .step.active{animation:rise .5s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  }
+  .btn{
+    appearance:none;border:none;cursor:pointer;
+    font-family:inherit;font-size:1rem;font-weight:500;
+    background:var(--forest);color:#fff;
+    padding:15px 26px;border-radius:13px;
+    margin-top:30px;width:100%;
+    transition:background .2s ease,transform .08s ease;
+  }
+  .btn:hover{background:var(--forest-deep)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:3px solid var(--soft);outline-offset:2px}
+  .instruct{font-size:.92rem;color:var(--muted);margin-bottom:22px}
+  .options{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .option{
+    position:relative;display:flex;align-items:flex-start;gap:14px;
+    padding:15px 17px;border:1px solid var(--line);border-radius:13px;
+    cursor:pointer;transition:border-color .18s ease,background .18s ease;
+  }
+  .option:hover{border-color:var(--soft)}
+  .option:has(input:checked){background:var(--soft-tint);border-color:var(--forest)}
+  .option input{position:absolute;opacity:0;width:0;height:0}
+  .dot{
+    flex:0 0 auto;width:23px;height:23px;border-radius:50%;
+    border:1.5px solid #C9C1B5;margin-top:1px;position:relative;
+    transition:border-color .18s ease,background .18s ease;
+  }
+  .option:has(input:checked) .dot{background:var(--forest);border-color:var(--forest)}
+  .dot::after{
+    content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);
+    transition:transform .18s ease;
+  }
+  .option:has(input:checked) .dot::after{transform:rotate(45deg) scale(1)}
+  .option .txt{font-size:1rem;color:var(--ink)}
+  .option:focus-within{border-color:var(--forest)}
+  .counter{margin-top:22px;font-size:.86rem;color:var(--muted);text-align:center}
+  .field{margin-top:18px}
+  .field label{display:block;font-size:.82rem;font-weight:500;letter-spacing:.04em;color:#46443f;margin-bottom:7px}
+  .field input{
+    width:100%;font-family:inherit;font-size:1rem;color:var(--ink);
+    background:var(--cream);border:1px solid var(--line);border-radius:11px;padding:14px 15px;
+    transition:border-color .18s ease,box-shadow .18s ease;
+  }
+  .field input:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px var(--soft-tint)}
+  .consent{margin-top:16px;font-size:.78rem;color:var(--muted);line-height:1.5}
+  .hp{position:absolute;left:-9999px}
+  .result-name{
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;
+    color:var(--rose);font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.1;margin-bottom:16px;
+  }
+  .inbox{
+    margin-top:26px;padding:18px 20px;background:var(--soft-tint);
+    border:1px solid var(--soft);border-radius:14px;font-size:.96rem;color:#37564a;
+  }
+  .signature{margin-top:24px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.2rem;color:#46443f}
+</style>
+</head>
+<body>
+<main class="card">
+
+  <section class="step active" id="step-intro">
+    <p class="eyebrow">Le test &middot; 2 minutes</p>
+    <h1>&Agrave; quel point tu t'es oubli&eacute;e&nbsp;?</h1>
+    <p class="lead">Neuf phrases. Coche celles qui te ressemblent. &Agrave; la fin, tu sauras o&ugrave; tu en es avec toi-m&ecirc;me, et par o&ugrave; commencer.</p>
+    <p class="byline">Par Elodie Pavard, autrice de <em>&laquo;&nbsp;50 exercices pour arr&ecirc;ter de se sacrifier&nbsp;&raquo;</em> (Eyrolles).</p>
+    <button class="btn" id="go-quiz">Commencer</button>
+  </section>
+
+  <section class="step" id="step-quiz">
+    <p class="eyebrow">Coche ce qui te correspond</p>
+    <p class="instruct">Sois honn&ecirc;te. Personne ne regarde, &agrave; part toi.</p>
+    <ul class="options" id="options"></ul>
+    <p class="counter" id="counter">0 phrase coch&eacute;e</p>
+    <button class="btn" id="go-capture">Voir o&ugrave; j'en suis</button>
+  </section>
+
+  <section class="step" id="step-capture">
+    <p class="eyebrow">Presque fini</p>
+    <h1>Ton r&eacute;sultat t'attend.</h1>
+    <p class="lead">Dis-moi o&ugrave; te l'envoyer. Tu recevras aussi le Salon Priv&eacute;, ma lettre du dimanche pour les femmes qui d&eacute;cident d'arr&ecirc;ter de passer en dernier.</p>
+    <form id="form" name="salon-prive" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="salon-prive">
+      <input type="hidden" name="score" id="f-score">
+      <input type="hidden" name="resultat" id="f-resultat">
+      <input type="hidden" name="tier" id="f-tier">
+      <p class="hp"><label>Ne remplis pas ceci&nbsp;: <input name="bot-field"></label></p>
+      <div class="field">
+        <label for="prenom">Ton pr&eacute;nom</label>
+        <input type="text" id="prenom" name="prenom" autocomplete="given-name" required>
+      </div>
+      <div class="field">
+        <label for="email">Ton email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+      <p class="consent">En t'inscrivant, tu rejoins le Salon Priv&eacute;. Tu peux te d&eacute;sinscrire en un clic, &agrave; tout moment.</p>
+      <button class="btn" type="submit">Recevoir mon r&eacute;sultat</button>
+    </form>
+  </section>
+
+  <section class="step" id="step-result">
+    <p class="eyebrow">Ton r&eacute;sultat</p>
+    <p class="result-name" id="result-name"></p>
+    <p class="lead" id="result-text"></p>
+    <div class="inbox" id="inbox">Le Salon Priv&eacute; vient d'arriver dans ta bo&icirc;te mail. Ouvre-le&nbsp;: ton r&eacute;sultat t'y attend, avec tes tout premiers pas.</div>
+    <p class="signature">&Agrave; tout de suite,<br>Elo</p>
+  </section>
+
+</main>
+
+<script>
+  // ===== Branchement de l'email =====
+  // Par defaut la page envoie vers Netlify Forms (fonctionne des que le site est en ligne sur Netlify).
+  // Pour brancher ton outil d'emailing a la place, remplace "/" par l'URL d'action de ton formulaire.
+  var ENDPOINT = "/api/submit";
+
+  var PROPOSITIONS = [
+    "Tu fais tout pour que tout le monde soit content.",
+    "Ne jamais voir le fond du panier \u00e0 linge te d\u00e9sesp\u00e8re.",
+    "Tu quittes la maison, et c'est le bazar\u00a0!",
+    "Il y a bien longtemps que tu n'as pas pris un apr\u00e8s-midi juste pour toi.",
+    "Dire non t'est tr\u00e8s difficile.",
+    "Toi et ta charge mentale allez souvent consulter pour des maux de dos et des insomnies.",
+    "Avant, tu avais des r\u00eaves, pas une liste de t\u00e2ches.",
+    "Quand ta petite voix int\u00e9rieure te critique, tu l'\u00e9coutes\u2026 Et elle te critique trop souvent.",
+    "Ne pas se d\u00e9vouer aux siens est une marque d'\u00e9go\u00efsme."
+  ];
+
+  var RESULTS = {
+    bas:{
+      name:"Tu tiens le cap.",
+      text:"Pour l'instant, tu gardes encore de la place pour toi. Ce test n'\u00e9tait peut-\u00eatre pas pour toi aujourd'hui, et c'est une tr\u00e8s bonne nouvelle. Garde simplement un \u0153il sur les petits signes."
+    },
+    milieu:{
+      name:"Tu commences \u00e0 passer apr\u00e8s.",
+      text:"\u00c0 force de tout prendre en charge, tu passes \u00e0 c\u00f4t\u00e9 de morceaux de ta vie qui comptent vraiment. Au fond, tu aimerais savoir dire non, et all\u00e9ger un peu ce que tu portes. Il est encore t\u00f4t, et c'est exactement le bon moment."
+    },
+    haut:{
+      name:"Le sacrifice est devenu ton r\u00e9flexe.",
+      text:"Tu as s\u00fbrement h\u00e9rit\u00e9 de cette tendance \u00e0 t'oublier, transmise sans m\u00eame qu'on la nomme. La bonne nouvelle, c'est que \u00e7a se d\u00e9sapprend. Pas en touchant le fond. En commen\u00e7ant maintenant, par toi."
+    }
+  };
+
+  function tierFor(score){
+    if(score <= 1) return "bas";
+    if(score <= 5) return "milieu";
+    return "haut";
+  }
+
+  var optionsEl = document.getElementById("options");
+  PROPOSITIONS.forEach(function(p, i){
+    var li = document.createElement("li");
+    var label = document.createElement("label");
+    label.className = "option";
+    label.innerHTML =
+      '<input type="checkbox" value="1" data-i="' + i + '">' +
+      '<span class="dot" aria-hidden="true"></span>' +
+      '<span class="txt">' + p + '</span>';
+    li.appendChild(label);
+    optionsEl.appendChild(li);
+  });
+
+  var counter = document.getElementById("counter");
+  function currentScore(){
+    return optionsEl.querySelectorAll('input:checked').length;
+  }
+  optionsEl.addEventListener("change", function(){
+    var n = currentScore();
+    counter.textContent = n === 0 ? "0 phrase coch\u00e9e"
+      : n === 1 ? "1 phrase coch\u00e9e" : n + " phrases coch\u00e9es";
+  });
+
+  function show(id){
+    document.querySelectorAll(".step").forEach(function(s){ s.classList.remove("active"); });
+    document.getElementById(id).classList.add("active");
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  document.getElementById("go-quiz").addEventListener("click", function(){ show("step-quiz"); });
+  document.getElementById("go-capture").addEventListener("click", function(){ show("step-capture"); });
+
+  var form = document.getElementById("form");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var score = currentScore();
+    var tier = tierFor(score);
+    document.getElementById("f-score").value = score;
+    document.getElementById("f-resultat").value = RESULTS[tier].name;
+    document.getElementById("f-tier").value = tier;
+
+    var data = new FormData(form);
+    var body = new URLSearchParams(data).toString();
+   var json = {};
+data.forEach(function(value, key){ json[key] = value; });
+
+fetch(ENDPOINT, {
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify(json)
+}).catch(function(){});
+
+    document.getElementById("result-name").textContent = RESULTS[tier].name;
+    document.getElementById("result-text").textContent = RESULTS[tier].text;
+    show("step-result");
+  });
+</script>
+</body>
+</html>
